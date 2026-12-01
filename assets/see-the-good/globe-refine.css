@@ -226,3 +226,41 @@
   .stg-globe-popup-link{margin-top:.4rem!important}
   .stg-globe-layout{margin-bottom:10px}
 }
+
+
+/* Mobile selected project: keep the detail card in the document flow, never floating over the globe. */
+@media(max-width:800px){
+  .stg-globe-layout{
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    margin-bottom:0!important;
+  }
+  .stg-globe-layout canvas{
+    display:block;
+    width:100%;
+    height:clamp(240px,64vw,300px)!important;
+  }
+  .stg-globe-popup{
+    position:static!important;
+    top:auto!important;
+    right:auto!important;
+    bottom:auto!important;
+    left:auto!important;
+    transform:none!important;
+    width:calc(100% - 24px)!important;
+    max-height:none!important;
+    overflow:visible!important;
+    margin:12px auto 0!important;
+    box-shadow:none!important;
+    border:1px solid var(--stg-line)!important;
+    padding:1rem!important;
+  }
+  .stg-globe-popup:before,.stg-globe-popup:after{display:none!important}
+  .stg-globe-popup p{
+    display:block!important;
+    -webkit-line-clamp:unset!important;
+    overflow:visible!important;
+    white-space:normal!important;
+  }
+}
