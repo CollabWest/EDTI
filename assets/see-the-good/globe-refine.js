@@ -111,8 +111,9 @@
   function limitIndex(){
     const cards=[...index.querySelectorAll('.stg-project-card')];
     if(!cards.length||index.querySelector('.stg-load-more'))return;
+    const remaining=cards.length-12;
+    if(remaining<=1){ cards.forEach(card=>card.hidden=false); return; }
     cards.slice(12).forEach(card=>card.hidden=true);
-    if(cards.length<=12)return;
     const more=document.createElement('button');
     more.className='stg-load-more';
     more.type='button';
