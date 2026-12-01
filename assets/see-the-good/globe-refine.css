@@ -253,6 +253,7 @@
     overflow:visible!important;
     margin:12px auto 0!important;
     box-shadow:none!important;
+    pointer-events:auto!important;
     border:1px solid var(--stg-line)!important;
     padding:1rem!important;
   }
