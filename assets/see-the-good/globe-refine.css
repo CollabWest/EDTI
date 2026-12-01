@@ -213,3 +213,16 @@
   .stg-category-gallery-copy h4{font-size:clamp(38px,11vw,54px)!important}
   .stg-category-gallery-description{font-size:16px!important}
 }
+
+@media(max-width:800px){
+  .stg-globe-popup{max-height:112px!important;padding:.7rem .8rem!important}
+  .stg-globe-popup p{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    overflow:hidden;
+    margin-top:.35rem!important;
+  }
+  .stg-globe-popup-link{margin-top:.4rem!important}
+  .stg-globe-layout{margin-bottom:10px}
+}
