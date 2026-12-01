@@ -159,3 +159,57 @@
   background:var(--stg-blue);
   color:#fff;
 }
+
+/* Mobile globe: keep the map and selected project readable in one compact viewport. */
+@media(max-width:800px){
+  .stg-globe-layout{
+    height:clamp(270px,72vw,340px)!important;
+    min-height:270px!important;
+    overflow:hidden!important;
+  }
+  .stg-globe-layout canvas{
+    display:block;
+    width:100%;
+    height:100%;
+  }
+  .stg-globe-popup{
+    top:auto!important;
+    bottom:12px!important;
+    left:50%!important;
+    width:min(260px,calc(100% - 24px))!important;
+    max-height:126px;
+    overflow:auto;
+    transform:translateX(-50%)!important;
+    padding:.8rem .9rem!important;
+  }
+  .stg-globe-popup:before,.stg-globe-popup:after{display:none!important}
+  .stg-globe-popup h3{font-size:1.2rem}
+  .stg-globe-popup p{font-size:.76rem;line-height:1.3;margin-top:.45rem}
+  .stg-globe-popup-link{margin-top:.55rem;padding:.38rem .58rem;font-size:.7rem}
+  .stg-map-guide{gap:.55rem;flex-wrap:wrap}
+  .stg-project-chips{
+    display:flex!important;
+    grid-template-columns:none!important;
+    gap:14px!important;
+    overflow-x:auto!important;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+    padding:0 0 12px!important;
+  }
+  .stg-project-chips::-webkit-scrollbar{display:none}
+  .stg-project-card,
+  .stg-project-card:first-child,
+  .stg-project-card:nth-child(even){
+    flex:0 0 min(84vw,360px)!important;
+    scroll-snap-align:start;
+  }
+  .stg-category-gallery{
+    grid-template-columns:1fr!important;
+    min-height:0!important;
+  }
+  .stg-category-gallery-visual{min-height:210px!important;height:210px}
+  .stg-category-gallery-copy{padding:24px!important}
+  .stg-category-gallery-copy h4{font-size:clamp(38px,11vw,54px)!important}
+  .stg-category-gallery-description{font-size:16px!important}
+}
