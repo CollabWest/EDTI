@@ -341,3 +341,8 @@
   .stg-competition-feature-mark{align-items:flex-start;flex-direction:row;gap:.8rem;font-size:1rem}
   .stg-competition-feature-mark span:nth-child(2),.stg-competition-feature-mark span:nth-child(3){margin-right:0}
 }
+
+
+/* Keep the competition bridge flush with the globe and project sections. */
+.stg-competition-feature{margin-top:0!important;margin-bottom:0!important}
+.stg-globe-section .stg-project-list{border-top:0!important}
