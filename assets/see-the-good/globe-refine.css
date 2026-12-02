@@ -346,3 +346,7 @@
 /* Keep the competition bridge flush with the globe and project sections. */
 .stg-competition-feature{margin-top:0!important;margin-bottom:0!important}
 .stg-globe-section .stg-project-list{border-top:0!important}
+
+
+/* Let the editorial showcase follow the competition bridge without a blank band. */
+.stg-competition-feature + .stg-project-list .stg-project-list-inner{padding-top:0!important}
