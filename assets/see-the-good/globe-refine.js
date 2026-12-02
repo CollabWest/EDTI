@@ -87,6 +87,19 @@
       const sourceImage=card.dataset.imageSrc||'';
       const team=(card.querySelector('.stg-project-card-meta span:first-child')?.textContent||'').replace(/^Student team:\s*/,'').trim();
       const category=card.querySelector('.stg-project-card-category')?.textContent||'All projects';
+      const projectName=card.dataset.projectName||title;
+      const project=(window.STG_PROJECTS||[]).find(item=>item.name===projectName);
+      const rawCompetition=project?.competition||'';
+      const competition=rawCompetition.split(' · ')[0].trim();
+      const genericCompetitions=['Editorial candidate','Existing research database','Local news roundup','Research prototype','Launched / testing'];
+      if(competition&&!genericCompetitions.includes(competition)){
+        const competitionLink=document.createElement('a');
+        competitionLink.className='stg-project-card-competition';
+        competitionLink.href='/student-ai-competitions#'+competition.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+        competitionLink.textContent='Part of '+competition+' →';
+        competitionLink.setAttribute('aria-label','See competition: '+competition);
+        card.insertBefore(competitionLink,card.querySelector('.stg-project-card-summary'));
+      }
       const media=document.createElement('div');
       media.className='stg-project-card-media';
       const image=document.createElement('img');
