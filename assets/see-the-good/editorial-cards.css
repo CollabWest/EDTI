@@ -179,11 +179,13 @@
 }
 .stg-project-card-tagline{
   display:inline-block!important;
-  width:max-content;
+  width:fit-content;
   max-width:calc(100% - 36px);
+  box-sizing:border-box;
   margin:0 18px 14px!important;
   padding:5px 8px!important;
   overflow:visible!important;
+  overflow-wrap:anywhere;
   color:#170854!important;
   background:#d8fbef;
   font:700 12px/1.25 "DM Sans",sans-serif!important;
