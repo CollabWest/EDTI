@@ -244,3 +244,17 @@
   text-shadow:none!important;
   filter:none!important;
 }
+
+
+/* Keep project-card content on a shared editorial rhythm when names or teams wrap. */
+.stg-project-card{overflow:hidden}
+.stg-project-card h4{min-height:2.16em;display:flex;align-items:flex-start}
+.stg-project-card-tagline{min-height:2.5em;box-sizing:border-box}
+.stg-project-card-meta{min-height:3.4em}
+.stg-project-card-competition{margin-left:18px;margin-right:18px;min-height:1.3em;box-sizing:border-box}
+.stg-project-card-summary{min-height:4.14em}
+@media(max-width:760px){
+  .stg-project-card h4{min-height:0}
+  .stg-project-card-tagline,.stg-project-card-meta,.stg-project-card-summary{min-height:0}
+  .stg-project-card-competition{margin-left:18px;margin-right:18px}
+}
