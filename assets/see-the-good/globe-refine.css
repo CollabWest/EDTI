@@ -265,3 +265,9 @@
     white-space:normal!important;
   }
 }
+
+
+/* Keep the italic hero phrase together on narrow screens. */
+@media(max-width:800px){
+  .stg-hero h1 em{white-space:nowrap}
+}
