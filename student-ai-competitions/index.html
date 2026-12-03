@@ -822,41 +822,10 @@ audio{width:100%;height:38px;margin-top:.7rem}
 
 <script>
 (function(){
-  var pages=['home','media','higher-education-series','esa-series','research','events','partners','partner-form','about'];
-  var redirects={podcast:'media',newsletter:'media',plus:'media'};
-  function show(){
-    var path=location.pathname.replace(/\/$/,'');
-    var routePages={'/media':'media','/higher-education-series':'higher-education-series','/esa-series':'esa-series','/research':'research','/events':'events','/partners':'partners','/partner-form':'partner-form','/about':'about'};
-    var defaultPage=routePages[path.replace(/\/index\.html$/,'')]||'home';
-    var requested=(location.hash||'#'+defaultPage).replace('#','').split('?')[0];
-    var h=requested;
-    if(redirects[h])h=redirects[h];
-    if(pages.indexOf(h)===-1)h='home';
-    // Old shared hash links still work on the standalone pages.
-    if(!document.getElementById('page-'+h)){
-      location.replace((h==='home'?'/':'/'+h)+location.search);
-      return;
-    }
-    var ss=document.getElementById('sticky-sub');
-    if(ss)ss.style.display=(h!=='partners'&&h!=='partner-form'&&!window.__ssDismissed)?'flex':'none';
-    var sharedSignup=document.querySelector('.sub-band');
-    if(sharedSignup)sharedSignup.style.display=(h==='partners'||h==='partner-form')?'none':'block';
-    pages.forEach(function(p){
-      var el=document.getElementById('page-'+p);
-      if(el)el.classList.toggle('active',p===h);
-    });
-    document.querySelectorAll('.nav-links a[data-page]').forEach(function(a){
-      var navPage=a.getAttribute('data-page');
-      a.classList.toggle('active',navPage===h||((h==='higher-education-series'||h==='esa-series')&&navPage==='media'&&!a.classList.contains('nav-dropdown-link')));
-    });
-    document.querySelector('.nav-links').classList.remove('open');
-    document.querySelector('.menu-btn').setAttribute('aria-expanded','false');
-    window.scrollTo(0,0);
-    document.dispatchEvent(new CustomEvent('eti:pageview'));
-  }
-
-  window.addEventListener('hashchange',show);
-  show();
+  // This is a standalone editorial page, so keep the shared site router from
+  // redirecting it back to the homepage when it loads at /student-ai-competitions.
+  var homeLink=document.querySelector('.nav-links a[href="/"]');
+  if(homeLink)homeLink.classList.remove('active');
 })();
 
 /* Accessible, full-width Media disclosure shared with the series page. */
@@ -988,3 +957,4 @@ if(edd)edd.textContent=new Date().toLocaleDateString('en-US',{weekday:'long',mon
 </script>
 </body>
 </html>
+
