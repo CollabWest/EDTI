@@ -92,7 +92,7 @@
       const project=(window.STG_PROJECTS||[]).find(item=>item.name===projectName);
       const rawCompetition=project?.competition||'';
       const competition=rawCompetition.split(' · ')[0].trim();
-      const genericCompetitions=['Editorial candidate','Existing research database','Local news roundup','Research prototype','Launched / testing'];
+      const genericCompetitions=['Editorial candidate','Existing research database','Local news roundup','Research prototype','Launched / testing','Competition name to verify'];
       let competitionLink=null;
       if(competition&&!genericCompetitions.includes(competition)){
         competitionLink=document.createElement('a');
