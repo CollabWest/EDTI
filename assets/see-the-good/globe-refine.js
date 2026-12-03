@@ -82,7 +82,8 @@
 
   function decorateCards(){
     [...index.querySelectorAll('.stg-project-card')].forEach(card=>{
-      if(card.querySelector('.stg-project-card-media'))return;
+      if(card.dataset.editorialDecorated==='true')return;
+      card.dataset.editorialDecorated='true';
       const title=card.querySelector('h4')?.textContent||'';
       const sourceImage=card.dataset.imageSrc||'';
       const team=(card.querySelector('.stg-project-card-meta span:first-child')?.textContent||'').replace(/^Student team:\s*/,'').trim();
@@ -91,23 +92,25 @@
       const project=(window.STG_PROJECTS||[]).find(item=>item.name===projectName);
       const rawCompetition=project?.competition||'';
       const competition=rawCompetition.split(' · ')[0].trim();
-      const genericCompetitions=['Editorial candidate','Existing research database','Local news roundup','Research prototype','Launched / testing'];
+      const genericCompetitions=['Editorial candidate','Existing research database','Local news roundup','Research prototype','Launched / testing','Competition name to verify'];
+      let competitionLink=null;
       if(competition&&!genericCompetitions.includes(competition)){
-        const competitionLink=document.createElement('a');
+        competitionLink=document.createElement('a');
         competitionLink.className='stg-project-card-competition';
         competitionLink.href='/student-ai-competitions#'+competition.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
         competitionLink.textContent='Part of '+competition+' →';
         competitionLink.setAttribute('aria-label','See competition: '+competition);
-        card.insertBefore(competitionLink,card.querySelector('.stg-project-card-summary'));
       }
-      const media=document.createElement('div');
-      media.className='stg-project-card-media';
-      const image=document.createElement('img');
-      image.src=sourceImage||categoryArtwork[category]||categoryArtwork['All projects'];
-      image.alt='';
-      image.loading='lazy';
-      media.appendChild(image);
-      card.prepend(media);
+      if(!card.querySelector('.stg-project-card-media')){
+        const media=document.createElement('div');
+        media.className='stg-project-card-media';
+        const image=document.createElement('img');
+        image.src=sourceImage||categoryArtwork[category]||categoryArtwork['All projects'];
+        image.alt='';
+        image.loading='lazy';
+        media.appendChild(image);
+        card.prepend(media);
+      }
       const action=card.querySelector('.stg-project-card-toggle');
       if(action&&team){
         const visit=document.createElement('a');
@@ -117,6 +120,15 @@
         visit.rel='noopener noreferrer';
         visit.textContent='Learn more';
         action.replaceWith(visit);
+      }
+      const finalAction=card.querySelector('.stg-project-card-toggle');
+      if(finalAction&&competitionLink){
+        const actions=document.createElement('div');
+        actions.className='stg-project-card-actions';
+        finalAction.parentNode.insertBefore(actions,finalAction);
+        actions.append(finalAction,competitionLink);
+      }else if(competitionLink){
+        card.append(competitionLink);
       }
     });
   }
@@ -148,3 +160,4 @@
   decorateCards();
   limitIndex();
 })();
+
