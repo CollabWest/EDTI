@@ -71,7 +71,7 @@
     "region": "Global",
     "eligibility": "Ages 8–18; check eligibility for the specific track.",
     "description": "Build technology/AI app to solve a community issue, develop business plan and pitch",
-    "url": "https://www.technovation.org/curriculum",
+    "url": "https://my.technovation.org/register",
     "types": [
       "competition",
       "showcase"
@@ -79,7 +79,8 @@
     "aliases": [
       "Technovation Challenge 2026",
       "Technovation Challenge"
-    ]
+    ],
+    "linkText": "Student registration"
   },
   {
     "name": "Estonia ProgeTiiger / Engineering Academy AI Ideas Contest",
@@ -99,13 +100,14 @@
     "region": "North Carolina, USA",
     "eligibility": "Student teams with adult coach; check grade eligibility for next edition",
     "description": "Find local community issue, create AI-assisted solution and pitch",
-    "url": "https://www.dpi.nc.gov/districts-schools/districts-schools-support/digital-learning-school-connectivity/professional-learning/nced-connect-symposium",
+    "url": "https://docs.google.com/document/d/1gZTYCTSgv1-btn8Woofz_KxaHr5Px38ag3pmgboFCJM/edit?usp=sharing",
     "types": [
       "competition"
     ],
     "aliases": [
       "NC AI Solve-A-Thon"
-    ]
+    ],
+    "linkText": "Program details"
   },
   {
     "name": "Intel AI Global Impact Festival",
@@ -242,11 +244,12 @@
         card.append(examples, make('p', matched.length + (matched.length === 1 ? ' project' : ' projects') + ' in our research', 'competition-card-count'));
       }
       if (/^https:\/\/[^\s]+$/i.test(item.url)) {
-        const link = make('a', 'Organizer site ↗', 'competition-project');
+        const label = item.linkText || 'Organizer site';
+        const link = make('a', label + ' ↗', 'competition-project');
         link.href = item.url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.setAttribute('aria-label', item.name + ' organizer site (opens in a new tab)');
+        link.setAttribute('aria-label', item.name + ': ' + label + ' (opens in a new tab)');
         const links = make('div', null, 'competition-card-projects');
         links.append(link);
         card.append(links);
