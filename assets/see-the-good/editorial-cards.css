@@ -277,7 +277,7 @@
 .stg-project-card-summary,
 .stg-project-card:first-child .stg-project-card-summary{
   margin-top:0!important;
-  margin-bottom:0!important;
+  margin-bottom:12!important;
 }
 .stg-project-card h4{min-height:2.16em!important}
 .stg-project-card-tagline{min-height:2.5em!important}
