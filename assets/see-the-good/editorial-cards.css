@@ -21,7 +21,7 @@
 .stg-project-chips{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:30px!important;margin:36px 0 0!important;padding:0!important;background:transparent!important;border:0!important}
 .stg-project-card,.stg-project-card:first-child,.stg-project-card:nth-child(even){display:flex!important;flex-direction:column!important;min-height:0!important;margin:0!important;padding:0 0 24px!important;background:#fff!important;border:1px solid #d9ddec!important;border-radius:0!important}
 .stg-project-card-media,.stg-project-card:first-child .stg-project-card-media{display:block!important;width:100%!important;height:190px!important;min-height:190px!important;margin:0 0 18px!important;overflow:hidden;border-radius:0!important;background:#e9ebef}
-.stg-project-card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.stg-project-card-media img{display:block;width:100%;height:100%;object-fit:contain;background:#f5f6fb}
 .stg-project-card-category{margin:0 18px 10px!important}
 .stg-project-card h4,.stg-project-card:first-child h4{margin:0 18px!important;color:#170854!important;font:600 28px/1 "Playfair Display",serif!important;letter-spacing:0!important}
 .stg-project-card-meta{display:block!important;margin:9px 18px 0!important;color:#5b6078!important;font:400 14px/1.35 "DM Sans",sans-serif!important}
