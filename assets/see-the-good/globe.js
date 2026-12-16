@@ -10,7 +10,43 @@ function point(lon,lat,cx,cy,R){const L=(lon-rot)*Math.PI/180,p=lat*Math.PI/180,
 function inside(lon,lat,poly){return geoContains?geoContains(poly,[lon,lat]):false;}
 function pin(x,y,s,on,isTop){ctx.save();ctx.translate(x,y);ctx.fillStyle=on?'#d94b25':(isTop?'#f26c34':'#7397f5');ctx.beginPath();ctx.moveTo(0,s*.94);ctx.bezierCurveTo(-s*.8,s*.14,-s*.61,-s*.76,0,-s*.76);ctx.bezierCurveTo(s*.61,-s*.76,s*.8,s*.14,0,s*.94);ctx.closePath();ctx.fill();if(on){ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();}ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-s*.24,s*.22,0,Math.PI*2);ctx.fill();ctx.restore();}
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);}
-function draw(){const w=canvas.getBoundingClientRect().width,h=canvas.getBoundingClientRect().height,close=innerWidth>800,R=Math.min(w*(close?.56:.46),h*(close?.63:.52)),cx=w*.5,cy=h*(close?.61:.48);ctx.clearRect(0,0,w,h);const sea=ctx.createRadialGradient(cx-R*.3,cy-R*.4,R*.02,cx,cy,R);sea.addColorStop(0,'#fff');sea.addColorStop(.5,'#f5f7f6');sea.addColorStop(.84,'#e4e9e9');sea.addColorStop(1,'#cfd7d8');ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=sea;ctx.shadowBlur=30;ctx.shadowColor='#38577336';ctx.fill();ctx.shadowBlur=0;ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();for(const [lon,lat,n] of countryDots){const q=point(lon,lat,cx,cy,R);if(q.z<.045)continue;ctx.beginPath();ctx.arc(q.x,q.y,1.65,0,Math.PI*2);ctx.fillStyle=colors[n%colors.length];ctx.globalAlpha=1;ctx.fill();}ctx.globalAlpha=1;const dots=[];let focus;visible().forEach(p=>{const q=point(p.lon,p.lat,cx,cy,R);if(q.z<.07)return;dots.push({p,q});const on=P.indexOf(p)===selected;pin(q.x,q.y,on?26:(p.isTop100?19:16),on,p.isTop100);if(on)focus={p,q};});canvas._dots=dots;ctx.restore();if(focus)positionPopup(focus.q,w,h);}function positionPopup(q,w,h){const cardWidth=Math.min(318,w-32),cardHeight=174,rightOfPin=q.x<w*.57,x=rightOfPin?Math.min(q.x+26,w-cardWidth-16):Math.max(q.x-cardWidth-26,16),y=Math.max(16,Math.min(q.y-cardHeight*.48,h-cardHeight-16));detail.style.setProperty('--stg-popup-x',Math.round(x)+'px');detail.style.setProperty('--stg-popup-y',Math.round(y)+'px');detail.style.setProperty('--stg-popup-pin-y',Math.round(Math.max(24,Math.min(cardHeight-24,q.y-y)))+'px');detail.dataset.point=rightOfPin?'left':'right';}function shortSummary(p){const raw=p.cardProfile||p.desc||'';const sentence=(raw.match(/^.*?[.!?](?:\s|$)/)||[raw])[0].trim();return sentence.length>170?sentence.slice(0,167).trim()+'…':sentence;}function show(p){if(projectSelect)projectSelect.value=String(P.indexOf(p));const projectUrl=p.sourceUrl||('/api/project-image?team='+encodeURIComponent(p.team)+'&destination=source');detail.hidden=false;detail.innerHTML='<div class="stg-globe-popup-category">'+p.cat+'</div><h3>'+projectTitle(p)+'</h3><div class="stg-globe-popup-tagline">'+projectTagline(p)+'</div><div class="stg-globe-popup-place">'+p.place+'</div><p>'+shortSummary(p)+'</p><a class="stg-globe-popup-link" href="'+projectUrl+'" target="_blank" rel="noopener noreferrer">Learn more</a>';} 
+function draw(){const w=canvas.getBoundingClientRect().width,h=canvas.getBoundingClientRect().height,close=innerWidth>800,R=Math.min(w*(close?.56:.46),h*(close?.63:.52)),cx=w*.5,cy=h*(close?.61:.48);ctx.clearRect(0,0,w,h);const sea=ctx.createRadialGradient(cx-R*.3,cy-R*.4,R*.02,cx,cy,R);sea.addColorStop(0,'#fff');sea.addColorStop(.5,'#f5f7f6');sea.addColorStop(.84,'#e4e9e9');sea.addColorStop(1,'#cfd7d8');ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=sea;ctx.shadowBlur=30;ctx.shadowColor='#38577336';ctx.fill();ctx.shadowBlur=0;ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();for(const [lon,lat,n] of countryDots){const q=point(lon,lat,cx,cy,R);if(q.z<.045)continue;ctx.beginPath();ctx.arc(q.x,q.y,1.65,0,Math.PI*2);ctx.fillStyle=colors[n%colors.length];ctx.globalAlpha=1;ctx.fill();}ctx.globalAlpha=1;const dots=[];let focus;visible().forEach(p=>{const q=point(p.lon,p.lat,cx,cy,R);if(q.z<.07)return;dots.push({p,q});const on=P.indexOf(p)===selected;pin(q.x,q.y,on?26:(p.isTop100?19:16),on,p.isTop100);if(on)focus={p,q};});canvas._dots=dots;ctx.restore();if(focus)positionPopup(focus.q,w,h);}function positionPopup(q,w,h){const cardWidth=Math.min(318,w-32),cardHeight=174,rightOfPin=q.x<w*.57,x=rightOfPin?Math.min(q.x+26,w-cardWidth-16):Math.max(q.x-cardWidth-26,16),y=Math.max(16,Math.min(q.y-cardHeight*.48,h-cardHeight-16));detail.style.setProperty('--stg-popup-x',Math.round(x)+'px');detail.style.setProperty('--stg-popup-y',Math.round(y)+'px');detail.style.setProperty('--stg-popup-pin-y',Math.round(Math.max(24,Math.min(cardHeight-24,q.y-y)))+'px');detail.dataset.point=rightOfPin?'left':'right';}function shortSummary(p){const raw=p.cardProfile||p.desc||'';const sentence=(raw.match(/^.*?[.!?](?:\s|$)/)||[raw])[0].trim();return sentence.length>170?sentence.slice(0,167).trim()+'…':sentence;}function show(p){if(projectSelect)projectSelect.value=String(P.indexOf(p));const projectUrl=p.sourceUrl||('/api/project-image?team='+encodeURIComponent(p.team)+'&destination=source');detail.hidden=false;detail.innerHTML='<div class="stg-globe-popup-category">'+p.cat+'</div><h3>'+projectTitle(p)+'</h3><div class="stg-globe-popup-tagline">'+projectTagline(p)+'</div><div class="stg-globe-popup-place">'+p.place+'</div><p>'+shortSummary(p)+'</p><a class="stg-globe-popup-link" href="'+projectUrl+'" target="_blank" rel="noopener noreferrer">Learn more</a>';
+  const pool=visible(),index=pool.indexOf(p);
+  if(index>=0&&pool.length>1){
+    const nav=document.createElement('nav');
+    nav.className='stg-globe-carousel-nav';
+    nav.setAttribute('aria-label','Project carousel');
+    nav.innerHTML='<button type="button" data-stg-step="-1" aria-label="Previous project">←</button><span aria-hidden="true">'+(index+1)+' / '+pool.length+'</span><button type="button" data-stg-step="1" aria-label="Next project">→</button>';
+    detail.prepend(nav);
+  }
+}
+function stepProject(direction){
+  const pool=visible();
+  if(pool.length<2)return;
+  const current=pool.findIndex(p=>P.indexOf(p)===selected);
+  const next=pool[(Math.max(0,current)+direction+pool.length)%pool.length];
+  selected=P.indexOf(next);target=next.lon;tilt=Math.max(-8,Math.min(18,tilt));
+  show(next);lastAction=Date.now();scheduleGlobeSize();
+}
+detail.addEventListener('click',event=>{
+  const button=event.target.closest('[data-stg-step]');
+  if(!button)return;
+  const direction=button.dataset.stgStep;
+  stepProject(Number(direction));
+  detail.querySelector('[data-stg-step="'+direction+'"]')?.focus({preventScroll:true});
+});
+let swipeStart=null;
+detail.addEventListener('touchstart',event=>{
+  if(!window.matchMedia('(max-width: 767px)').matches||event.touches.length!==1||event.target.closest('a,button,select'))return;
+  swipeStart={x:event.touches[0].clientX,y:event.touches[0].clientY};
+},{passive:true});
+detail.addEventListener('touchend',event=>{
+  if(!swipeStart)return;
+  const touch=event.changedTouches[0],dx=touch.clientX-swipeStart.x,dy=touch.clientY-swipeStart.y;
+  swipeStart=null;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)stepProject(dx<0?1:-1);
+},{passive:true});
+detail.addEventListener('touchcancel',()=>{swipeStart=null;},{passive:true});
 function choose(cat){active=cat;const first=visible()[0];selected=P.indexOf(first);rot=first.lon-15;show(first);categories.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));requestAnimationFrame(()=>{resize();draw();scheduleGlobeSize();});lastAction=Date.now();}
 ['All projects',...new Set(P.map(p=>p.cat))].forEach(cat=>{const b=document.createElement('button');b.textContent=cat;b.dataset.cat=cat;b.onclick=()=>choose(cat);categories.appendChild(b);});
 const mapGuide=root.querySelector('.stg-map-guide');
