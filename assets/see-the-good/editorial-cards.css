@@ -49,3 +49,54 @@
 .stg-project-card-tagline{min-height:2.5em!important}
 .stg-project-card-toggle{font-size:14px!important}
 .stg-project-card-toggle::after{content:none!important}
+
+
+/* Readable card typography and spacing at every viewport width. */
+.stg-project-chips{align-items:stretch}
+.stg-project-card,.stg-project-card:first-child,.stg-project-card:nth-child(even){
+  min-width:0;
+  overflow:visible;
+}
+.stg-project-card[hidden]{display:none!important}
+.stg-project-card h4,.stg-project-card:first-child h4{
+  display:block;
+  min-height:0!important;
+  line-height:1.22!important;
+  overflow-wrap:anywhere;
+}
+.stg-project-card-category{line-height:1.4!important;overflow-wrap:anywhere}
+.stg-project-card-tagline{
+  min-height:0!important;
+  line-height:1.45!important;
+}
+.stg-project-card-meta{
+  min-height:0!important;
+  line-height:1.45!important;
+  overflow-wrap:anywhere;
+}
+.stg-project-card-summary,.stg-project-card:first-child .stg-project-card-summary{
+  min-height:0!important;
+  line-height:1.55!important;
+}
+.stg-project-card-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:.65rem;
+  margin-top:auto;
+}
+.stg-project-card-actions .stg-project-card-toggle{line-height:1.25!important}
+.stg-project-card-competition{
+  line-height:1.45;
+  overflow-wrap:anywhere;
+  margin-top:0;
+}
+.stg-index-categories button{white-space:normal!important;line-height:1.35!important}
+@media(max-width:760px){
+  .stg-project-card-media,.stg-project-card:first-child .stg-project-card-media{
+    height:clamp(160px,48vw,220px)!important;
+    min-height:0!important;
+  }
+  .stg-project-card h4,.stg-project-card:first-child h4{font-size:clamp(23px,6vw,26px)!important}
+  .stg-category-gallery-copy h4{overflow-wrap:anywhere;line-height:1.1!important}
+}
