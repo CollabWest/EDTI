@@ -387,3 +387,38 @@
 @media(prefers-reduced-motion:reduce){
   .stg-globe-layout,.stg-project-card,.stg-story-image{transition:none!important}
 }
+
+
+/* Project carousel controls appear only on phones. */
+.stg-globe-carousel-nav{display:none}
+@media(max-width:767px){
+  .stg-globe-carousel-nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.75rem;
+    margin:0 0 .9rem;
+  }
+  .stg-globe-carousel-nav button{
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    padding:0;
+    border:1px solid var(--stg-blue);
+    border-radius:4px;
+    background:#fff;
+    color:var(--stg-blue);
+    cursor:pointer;
+    font:600 1.35rem/1 var(--stg-sans);
+  }
+  .stg-globe-carousel-nav button:focus-visible{
+    outline:3px solid var(--stg-blue);
+    outline-offset:3px;
+  }
+  .stg-globe-carousel-nav span{
+    color:var(--stg-muted);
+    font:600 .75rem/1.3 var(--stg-sans);
+  }
+  .stg-globe-popup{touch-action:pan-y pinch-zoom}
+}
