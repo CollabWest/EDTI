@@ -350,3 +350,40 @@
 
 /* Let the editorial showcase follow the competition bridge without a blank band. */
 .stg-competition-feature + .stg-project-list .stg-project-list-inner{padding-top:0!important}
+
+
+/* Map controls remain usable with touch, keyboard and reduced motion. */
+.stg-map-project-picker{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  min-width:0;
+  white-space:normal;
+}
+.stg-map-project-picker select{
+  min-width:0;
+  max-width:18rem;
+  min-height:40px;
+  padding:.45rem 1.8rem .45rem .65rem;
+  border:1px solid var(--stg-line);
+  border-radius:4px;
+  background:#fff;
+  color:var(--stg-deep);
+  font:600 .82rem/1.3 var(--stg-sans);
+}
+.stg-map-project-picker select:focus-visible,
+.stg-index-categories button:focus-visible,
+.stg-project-card a:focus-visible{
+  outline:3px solid var(--stg-blue);
+  outline-offset:3px;
+}
+@media(max-width:800px){
+  .stg-globe-layout canvas{touch-action:pan-y pinch-zoom}
+  .stg-map-guide{width:100%}
+  .stg-map-project-picker{width:100%;flex-wrap:wrap}
+  .stg-map-project-picker select{max-width:100%;width:100%;min-height:44px}
+  .stg-index-categories button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stg-globe-layout,.stg-project-card,.stg-story-image{transition:none!important}
+}
