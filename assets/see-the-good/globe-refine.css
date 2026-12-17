@@ -422,3 +422,15 @@
   }
   .stg-globe-popup{touch-action:pan-y pinch-zoom}
 }
+
+
+/* Keep the selected project link clickable and long subtitles readable. */
+.stg-globe-popup-link{pointer-events:auto}
+@media(max-width:800px){
+  .stg-globe-popup-tagline{
+    white-space:normal;
+    overflow:visible;
+    text-overflow:clip;
+    overflow-wrap:anywhere;
+  }
+}
