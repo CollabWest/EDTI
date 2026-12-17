@@ -66,11 +66,8 @@
     const description=document.createElement('p');
     description.className='stg-category-gallery-description';
     description.textContent=categoryCopy[category]||'Explore the students and ideas in this collection.';
-    const count=document.createElement('p');
-    count.className='stg-category-gallery-count';
-    const visible=[...index.querySelectorAll('.stg-project-card:not([hidden])')].length;
-    count.textContent=visible+' project'+(visible===1?'':'s')+' in this selection';
-    if(category==='All projects')copy.append(eyebrow);    copy.append(title,description,count);
+    if(category==='All projects')copy.append(eyebrow);
+    copy.append(title,description);
     gallery.replaceChildren(visual,copy);
   }
 
